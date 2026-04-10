@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déserts Médicaux en France — Accueil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+                :root {
+            --bg:      #eaf1ff;
+            --card:    #ffffff;
+            --panel:   #f3f7ff;
+            --border:  rgba(59,130,246,0.15);
+            --accent:  #2563eb;
+            --teal:    #0891b2;
+            --danger:  #dc2626;
+            --amber:   #d97706;
+            --txt:     #0f172a;
+            --muted:   #475569;
+            --dim:     #94a3b8;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--txt); min-height: 100vh; overflow-x: hidden; }
+
+        /* NOISE */
+        body::before {
+            content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* ========== SHARED NAV ========== */
+        .site-nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,.92); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px; height: 64px;
+        }
+        .nav-brand {
+            font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700;
+            letter-spacing: 0.04em; color: var(--txt); text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .nav-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+        .nav-links { display: flex; gap: 0; }
+        .nav-link {
+            text-decoration: none; font-size: 0.78rem; font-weight: 500;
+            letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+            padding: 0 20px; height: 64px; display: flex; align-items: center;
+            border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+        }
+        .nav-link:hover { color: var(--accent); }
+        .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 80px 80px 120px; overflow: hidden; z-index: 1;
+        }
+        .hero-glow {
+            position: absolute; top: -20%; right: -10%; width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(37,99,235,.12) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-glow2 {
+            position: absolute; bottom: 0; left: -15%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(14,165,233,.08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--accent); background: rgba(59,158,255,.08); border: 1px solid rgba(59,158,255,.22);
+            padding: 6px 14px; border-radius: 100px; margin-bottom: 32px; width: fit-content;
+        }
+        .hero-badge::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite; }
+        .hero-title {
+            font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 32px;
+            background: linear-gradient(140deg, #1e3a8a 0%, var(--accent) 55%, var(--teal) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; line-height: 1.75; font-weight: 300; margin-bottom: 56px; }
+        .hero-lead strong { color: var(--txt); font-weight: 500; }
+
+        /* HERO STATS ROW */
+        .hero-stats { display: flex; gap: 40px; margin-bottom: 64px; flex-wrap: wrap; }
+        .hero-stat { border-left: 2px solid var(--border); padding-left: 20px; }
+        .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1; }
+        .hero-stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+        /* CTA GRID */
+        .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 900px; }
+        .cta-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 28px 32px; text-decoration: none; color: var(--txt);
+            display: flex; flex-direction: column; gap: 12px;
+            transition: border-color .3s, transform .2s, box-shadow .3s;
+            position: relative; overflow: hidden;
+        }
+        .cta-card::before { content:''; position:absolute; top:0;left:0;right:0;height:2px; transition:opacity .3s; opacity:0; }
+        .cta-card:hover { border-color: rgba(59,158,255,.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,99,235,.18); }
+        .cta-card:hover::before { opacity: 1; }
+        .cta-card.c-blue::before  { background: linear-gradient(90deg, var(--accent), transparent); }
+        .cta-card.c-teal::before  { background: linear-gradient(90deg, var(--teal), transparent); }
+        .cta-card.c-red::before   { background: linear-gradient(90deg, var(--danger), transparent); }
+        .cta-card.c-amber::before { background: linear-gradient(90deg, var(--amber), transparent); }
+        .cta-card.c-dim::before   { background: linear-gradient(90deg, var(--muted), transparent); }
+        .cta-icon { font-size: 1.8rem; }
+        .cta-label { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .cta-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+        .cta-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; font-weight: 300; }
+        .cta-arrow { margin-top: auto; font-size: 1.1rem; color: var(--dim); transition: color .2s, transform .2s; align-self: flex-end; }
+        .cta-card:hover .cta-arrow { color: var(--accent); transform: translateX(4px); }
+
+        /* ABOUT SECTION */
+        .about { padding: 100px 80px; position: relative; z-index: 1; border-top: 1px solid var(--border); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; max-width: 1100px; }
+        .about-label { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+        .about-title { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.15; margin-bottom: 24px; }
+        .about-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+        .about-text p + p { margin-top: 14px; }
+        .about-text a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(59,158,255,.3); transition: border-color .2s; }
+        .about-text a:hover { border-bottom-color: var(--accent); }
+        .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+        .tag { font-size: 0.72rem; padding: 5px 13px; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); font-weight: 500; }
+
+        /* METHODOLOGY MINI */
+        .method-cards { display: flex; flex-direction: column; gap: 14px; }
+        .method-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+        .method-card-head { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+        .method-card-body { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+        /* FOOTER */
+        .site-footer {
+            border-top: 1px solid var(--border); padding: 40px 80px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 20px; position: relative; z-index: 1;
+        }
+        .site-footer p { font-size: 0.76rem; color: var(--dim); line-height: 1.6; }
+        .site-footer strong { color: var(--muted); }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { font-size: 0.76rem; color: var(--dim); text-decoration: none; transition: color .2s; }
+        .footer-links a:hover { color: var(--accent); }
+
+        @media(max-width:768px){
+            .hero { padding:60px 28px 80px; }
+            .about { padding:60px 28px; }
+            .about-grid { grid-template-columns:1fr; gap:40px; }
+            .site-nav { padding:0 24px; }
+            .nav-links .nav-link { padding:0 10px; font-size:.7rem; }
+            .site-footer { padding:32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+    <a class="nav-brand" href="accueil.html">
+        <span class="nav-brand-dot"></span>
+        Déserts Médicaux · France
+    </a>
+    <div class="nav-links">
+        <a class="nav-link active" href="accueil.html">Accueil</a>
+        <a class="nav-link" href="carte.html">Géovisualisation</a>
+        <a class="nav-link" href="dataviz.html">Dataviz</a>
+        <a class="nav-link" href="infographie.html">Infographie</a>
+        <a class="nav-link" href="methodo.html">Méthodologie</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-badge">Valorisation scientifique · Master 1 OTG · DataViz 2026</div>
+    <h1 class="hero-title">Les déserts<br>médicaux<br>en France</h1>
+    <p class="hero-lead">
+        Une analyse spatiale et statistique de la <strong>densité médicale départementale</strong>.
+        Comprendre les inégalités d'accès aux soins, visualiser les fractures territoriales,
+        et explorer les données de la <strong>DREES</strong> sous toutes leurs dimensions.
+    </p>
+
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--danger)">2</div>
+            <div class="hero-stat-lbl">Dépts. en désert<br>médical (&lt;150)</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--accent)">316</div>
+            <div class="hero-stat-lbl">Densité moy.<br>nationale</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--teal)">942</div>
+            <div class="hero-stat-lbl">Paris — record<br>national</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--amber)">12×</div>
+            <div class="hero-stat-lbl">Écart max/min<br>entre depts.</div>
+        </div>
+    </div>
+
+    <div class="cta-grid">
+        <a class="cta-card c-blue" href="carte.html">
+            <div class="cta-icon">🗺️</div>
+            <div class="cta-label">Géovisualisation</div>
+            <div class="cta-title">Carte interactive</div>
+            <div class="cta-desc">Explorez la densité médicale sur la carte choroplèthe, filtrez et zoomez par département.</div>
+            <div class="cta-arrow">→</div>
+        </a>
+        <a class="cta-card c-teal" href="dataviz.html">
+            <div class="cta-icon">📊</div>
+            <div class="cta-label">Dataviz interactive</div>
+            <div class="cta-title">Classement & Comparateur</div>
+            <div class="cta-desc">Comparez deux départements, explorez les classements et analysez les écarts.</div>
+            <div class="cta-arrow">→</div>
+        </a>
+        <a class="cta-card c-red" href="infographie.html">
+            <div class="cta-icon">🖼️</div>
+            <div class="cta-label">Infographie</div>
+            <div class="cta-title">Visualisation statique</div>
+            <div class="cta-desc">Infographie SVG complète sur les fractures sanitaires et la répartition des médecins.</div>
+            <div class="cta-arrow">→</div>
+        </a>
+        <a class="cta-card c-dim" href="methodo.html">
+            <div class="cta-icon">📋</div>
+            <div class="cta-label">Méthodologie</div>
+            <div class="cta-title">Sources & méthodes</div>
+            <div class="cta-desc">Données DREES/SNDS, limites de l'analyse, traitements et références bibliographiques.</div>
+            <div class="cta-arrow">→</div>
+        </a>
+    </div>
+</section>
+
+<!-- ENSEIGNEMENTS CLÉS -->
+<section class="about" style="border-top:1px solid var(--border);padding-bottom:0;">
+    <div style="max-width:1100px;">
+        <div class="about-label">Enseignements clés</div>
+        <h2 class="about-title" style="font-size:1.6rem;">Ce que les données nous disent vraiment</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px;">
+            <div class="method-card" style="border-left:2px solid var(--danger);">
+                <div class="method-card-head"><span>🔴</span> La diagonale du vide est-elle un désert ?</div>
+                <div class="method-card-body">Paradoxalement, non : des départements comme la Creuse (281) ou le Lot (285) dépassent le seuil de 250. La sous-densification touche davantage la grande couronne parisienne (Seine-et-Marne : 200, Eure : 174).</div>
+            </div>
+            <div class="method-card" style="border-left:2px solid var(--accent);">
+                <div class="method-card-head"><span>📐</span> Un écart-type révélateur</div>
+                <div class="method-card-body">L'écart-type national (σ ≈ 136) est très élevé par rapport à la moyenne (316), signe d'une distribution très dispersée. Paris, valeur aberrante à 942, tire la moyenne vers le haut bien au-delà de la médiane (~315).</div>
+            </div>
+            <div class="method-card" style="border-left:2px solid var(--teal);">
+                <div class="method-card-head"><span>🏙️</span> L'effet CHU-université</div>
+                <div class="method-card-body">Les 7 départements au-dessus de 500 médecins/100k hébergent tous un CHU ou une faculté de médecine. L'attractivité universitaire est le premier déterminant de la densité médicale territoriale.</div>
+            </div>
+            <div class="method-card" style="border-left:2px solid var(--amber);">
+                <div class="method-card-head"><span>⚖️</span> Généralistes vs Spécialistes</div>
+                <div class="method-card-body">La pénurie de généralistes est structurellement différente de celle de spécialistes. Des territoires comme les Hautes-Pyrénées ou le Cantal ont une bonne densité de généralistes mais manquent de spécialistes, inversant la logique métropolitaine.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <div class="about-grid">
+        <div>
+            <div class="about-label">À propos du projet</div>
+            <h2 class="about-title">Une fracture sanitaire documentée par les données</h2>
+            <div class="about-text">
+                <p>Ce projet de valorisation scientifique explore les <strong style="color:var(--txt)">inégalités d'accès aux soins</strong> en France métropolitaine à travers trois prismes complémentaires : la cartographie, la statistique interactive et l'infographie.</p>
+                <p>Les données mobilisées proviennent du <strong style="color:var(--txt)">Système National des Données de Santé (SNDS)</strong> via la DREES (Direction de la Recherche, des Études, de l'Évaluation et des Statistiques), et couvrent les 96 départements de France métropolitaine.</p>
+                <p>L'indicateur central est la <strong style="color:var(--txt)">densité médicale pour 100 000 habitants</strong>, calculée en cumulant médecins généralistes et spécialistes libéraux et salariés.</p>
+            </div>
+            <div class="tag-row">
+                <span class="tag">Santé publique</span>
+                <span class="tag">Géographie médicale</span>
+                <span class="tag">DataViz</span>
+                <span class="tag">Leaflet.js</span>
+                <span class="tag">DREES 2024</span>
+                <span class="tag">SVG · HTML · JS</span>
+            </div>
+        </div>
+        <div class="method-cards">
+            <div class="method-card">
+                <div class="method-card-head"><span>🗺️</span> Géovisualisation Leaflet</div>
+                <div class="method-card-body">Carte choroplèthe interactive avec Leaflet.js et GeoJSON des départements français (github.com/gregoiredavid). Zoom automatique, highlight, tooltip enrichi, filtres par catégorie.</div>
+            </div>
+            <div class="method-card">
+                <div class="method-card-head"><span>📊</span> Dataviz interactive</div>
+                <div class="method-card-body">Classement dynamique, comparateur bi-départemental avec barres animées et calcul d'écart en %, donut de répartition SVG, histogramme de distribution.</div>
+            </div>
+            <div class="method-card">
+                <div class="method-card-head"><span>🖼️</span> Infographie statique SVG</div>
+                <div class="method-card-body">Infographie vectorielle multi-blocs produite en SVG natif HTML/CSS. Présente les indicateurs clés, la pyramide des densités et les portraits de territoires extrêmes.</div>
+            </div>
+            <div class="method-card">
+                <div class="method-card-head"><span>📋</span> Méthodologie & Sources</div>
+                <div class="method-card-body">Page dédiée aux sources primaires (DREES, INSEE, SNDS), aux choix méthodologiques, aux limites de l'analyse et aux pistes d'approfondissement.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div>
+        <p><strong>Déserts Médicaux en France</strong> — Projet de valorisation scientifique</p>
+        <p>Master 1 OTG · UFR Géographie · 2026 · Données : DREES / SNDS</p>
+    </div>
+    <div class="footer-links">
+        <a href="accueil.html">Accueil</a>
+        <a href="carte.html">Carte</a>
+        <a href="dataviz.html">Dataviz</a>
+        <a href="infographie.html">Infographie</a>
+        <a href="methodo.html">Méthodo</a>
+    </div>
+</footer>
+
+</body>
+</html>

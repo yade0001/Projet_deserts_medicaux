@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie — Déserts Médicaux en France</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+                :root {
+            --bg:      #eaf1ff;
+            --card:    #ffffff;
+            --panel:   #f3f7ff;
+            --border:  rgba(59,130,246,0.15);
+            --accent:  #2563eb;
+            --teal:    #0891b2;
+            --danger:  #dc2626;
+            --amber:   #d97706;
+            --txt:     #0f172a;
+            --muted:   #475569;
+            --dim:     #94a3b8;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+        body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+        .site-nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;}
+        .nav-brand{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:10px;}
+        .nav-brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+        .nav-links{display:flex;}
+        .nav-link{text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 18px;height:64px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+        .nav-link:hover{color:var(--accent);}.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+        .page-header{padding:60px 60px 40px;position:relative;z-index:1;border-bottom:1px solid var(--border);}
+        .page-breadcrumb{font-size:.72rem;color:var(--dim);margin-bottom:14px;letter-spacing:.06em;}
+        .page-breadcrumb a{color:var(--muted);text-decoration:none;}.page-breadcrumb a:hover{color:var(--accent);}
+        .page-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:8px;}
+        .page-sub{font-size:.9rem;color:var(--muted);font-weight:300;}
+        main{max-width:1100px;margin:0 auto;padding:48px 60px 80px;position:relative;z-index:1;}
+        .infog-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:40px;}
+        .infog-head{padding:24px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+        .infog-head-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;}
+        .infog-head-sub{font-size:.78rem;color:var(--muted);}
+        .dl-btn{background:rgba(59,158,255,.1);border:1px solid rgba(59,158,255,.3);color:var(--accent);font-family:'DM Sans',sans-serif;font-size:.74rem;padding:7px 16px;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+        .dl-btn:hover{background:var(--accent);color:#fff;}
+        .infog-body{padding:32px;}
+        /* THE INFOGRAPHIC SVG CONTAINER */
+        .infog-svg-wrap{width:100%;overflow-x:auto;}
+        svg.infog{font-family:'DM Sans',sans-serif;display:block;margin:0 auto;}
+        .site-footer{border-top:1px solid var(--border);padding:32px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;position:relative;z-index:1;}
+        .site-footer p{font-size:.74rem;color:var(--dim);line-height:1.5;}.site-footer strong{color:var(--muted);}
+        .footer-links{display:flex;gap:20px;}.footer-links a{font-size:.74rem;color:var(--dim);text-decoration:none;transition:color .2s;}.footer-links a:hover{color:var(--accent);}
+        @media(max-width:768px){main,.page-header{padding-left:24px;padding-right:24px;}.site-nav{padding:0 20px;}.nav-link{padding:0 9px;font-size:.68rem;}.site-footer{padding:32px 24px;}}
+    </style>
+</head>
+<body>
+<nav class="site-nav">
+    <a class="nav-brand" href="accueil.html"><span class="nav-brand-dot"></span>Déserts Médicaux · France</a>
+    <div class="nav-links">
+        <a class="nav-link" href="accueil.html">Accueil</a>
+        <a class="nav-link" href="carte.html">Géovisualisation</a>
+        <a class="nav-link" href="dataviz.html">Dataviz</a>
+        <a class="nav-link active" href="infographie.html">Infographie</a>
+        <a class="nav-link" href="methodo.html">Méthodologie</a>
+    </div>
+</nav>
+<div class="page-header">
+    <div class="page-breadcrumb"><a href="accueil.html">Accueil</a> / Infographie</div>
+    <div class="page-title">🖼️ Infographie statique SVG</div>
+    <div class="page-sub">Visualisation vectorielle complète · Fractures sanitaires · Portraits de territoires · HTML/CSS/SVG</div>
+</div>
+<main>
+
+<div class="infog-wrap">
+    <div class="infog-head">
+        <div><div class="infog-head-title">Infographie — Les déserts médicaux en France</div><div class="infog-head-sub">Densité médicale départementale · Source DREES/SNDS · Données 2024</div></div>
+        <a class="dl-btn" href="#" onclick="downloadSVG()">⬇ Télécharger SVG</a>
+    </div>
+    <div class="infog-body">
+        <div class="infog-svg-wrap" id="svg-container">
+<!-- ================================================================
+     INFOGRAPHIE SVG STATIQUE — Déserts médicaux en France
+     Format : 980 × 1560 px · Vectoriel · Embarqué HTML
+================================================================ -->
+<svg class="infog" id="main-svg" viewBox="0 0 980 1560" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:980px"
+     role="img" aria-labelledby="svg-title svg-desc">
+
+<!-- ── ACCESSIBILITÉ ── -->
+<title id="svg-title">Infographie : Les déserts médicaux en France</title>
+<desc id="svg-desc">Infographie vectorielle présentant les indicateurs clés de la densité médicale en France : densité nationale moyenne de 316 médecins pour 100 000 habitants, minimum à Mayotte (76) et maximum à Paris (942), soit un rapport de 12 fois entre les extrêmes. 2 départements sont classés en désert médical (moins de 150 médecins pour 100 000 habitants), 25 sont sous-densifiés, 38 intermédiaires, 29 bien dotés et 7 très bien dotés. Source : DREES / SNDS 2024.</desc>
+
+<!-- ── FOND ── -->
+<rect width="980" height="1560" fill="#ffffff" rx="16"/>
+<rect width="980" height="1560" fill="url(#noise-fill)" opacity=".04" rx="16"/>
+<defs>
+  <filter id="noise-flt"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter>
+  <rect id="noise-fill" width="980" height="1560" filter="url(#noise-flt)"/>
+  <linearGradient id="grd-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3b9eff"/><stop offset="100%" stop-color="#0d1522" stop-opacity="0"/></linearGradient>
+  <linearGradient id="grd-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00e5c3"/><stop offset="100%" stop-color="#0d1522" stop-opacity="0"/></linearGradient>
+  <linearGradient id="grd-red"  x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#0d1522" stop-opacity="0"/></linearGradient>
+  <linearGradient id="grd-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="55%" stop-color="#3b9eff"/><stop offset="100%" stop-color="#00e5c3"/></linearGradient>
+</defs>
+
+<!-- ── HEADER SECTION ── -->
+<rect x="0" y="0" width="980" height="200" fill="#eaf1ff" rx="16"/>
+<rect x="0" y="184" width="980" height="16" fill="#ffffff"/>
+<!-- accent line -->
+<rect x="0" y="0" width="980" height="3" fill="url(#grd-blue)"/>
+<!-- badge -->
+<rect x="40" y="32" width="320" height="26" rx="13" fill="rgba(59,158,255,0.1)" stroke="#3b9eff" stroke-width=".6" stroke-opacity=".3"/>
+<circle cx="57" cy="45" r="4" fill="#3b9eff" opacity=".9"/>
+<text x="68" y="49.5" font-family="DM Sans" font-size="10" fill="#3b9eff" letter-spacing="1.8" font-weight="500">VALORISATION SCIENTIFIQUE · MASTER 1 OTG</text>
+<!-- title -->
+<text x="40" y="110" font-family="Syne" font-size="42" font-weight="800" fill="url(#grd-hero)" letter-spacing="-1.5">Les déserts médicaux</text>
+<text x="40" y="158" font-family="Syne" font-size="42" font-weight="800" fill="url(#grd-hero)" letter-spacing="-1.5">en France</text>
+<!-- subtitle -->
+<text x="40" y="182" font-family="DM Sans" font-size="13" fill="#475569" font-weight="300">Analyse spatiale de la densité médicale · 101 départements · DREES / SNDS · 2024</text>
+
+<!-- ── SECTION 1 : KPIs ── -->
+<!-- divider -->
+<line x1="40" y1="215" x2="940" y2="215" stroke="rgba(99,179,255,0.1)" stroke-width="1"/>
+<text x="40" y="242" font-family="Syne" font-size="10" font-weight="600" fill="#3b9eff" letter-spacing="2">01 · CHIFFRES CLÉS NATIONAUX</text>
+
+<!-- KPI cards row -->
+<!-- Card 1 -->
+<rect x="40" y="256" width="208" height="110" rx="12" fill="#f3f7ff" stroke="rgba(99,179,255,0.12)" stroke-width="1"/>
+<rect x="40" y="256" width="208" height="3" rx="1.5" fill="url(#grd-blue)"/>
+<text x="56" y="282" font-family="DM Sans" font-size="9.5" fill="#475569" letter-spacing="1.2" font-weight="500">DENSITÉ MOY. NATIONALE</text>
+<text x="56" y="322" font-family="Syne" font-size="36" font-weight="800" fill="#0f172a">316</text>
+<text x="56" y="342" font-family="DM Sans" font-size="10" fill="#475569">méd. / 100 000 hab.</text>
+<!-- Card 2 -->
+<rect x="264" y="256" width="208" height="110" rx="12" fill="#f3f7ff" stroke="rgba(99,179,255,0.12)" stroke-width="1"/>
+<rect x="264" y="256" width="208" height="3" rx="1.5" fill="url(#grd-red)"/>
+<text x="280" y="282" font-family="DM Sans" font-size="9.5" fill="#475569" letter-spacing="1.2" font-weight="500">DENSITÉ MINIMALE</text>
+<text x="280" y="322" font-family="Syne" font-size="36" font-weight="800" fill="#ff4d6d">76</text>
+<text x="280" y="342" font-family="DM Sans" font-size="10" fill="#475569">Mayotte (976)</text>
+<!-- Card 3 -->
+<rect x="488" y="256" width="208" height="110" rx="12" fill="#f3f7ff" stroke="rgba(99,179,255,0.12)" stroke-width="1"/>
+<rect x="488" y="256" width="208" height="3" rx="1.5" fill="url(#grd-teal)"/>
+<text x="504" y="282" font-family="DM Sans" font-size="9.5" fill="#475569" letter-spacing="1.2" font-weight="500">DENSITÉ MAXIMALE</text>
+<text x="504" y="322" font-family="Syne" font-size="36" font-weight="800" fill="#00e5c3">942</text>
+<text x="504" y="342" font-family="DM Sans" font-size="10" fill="#475569">Paris (75)</text>
+<!-- Card 4 -->
+<rect x="712" y="256" width="228" height="110" rx="12" fill="#f3f7ff" stroke="rgba(99,179,255,0.12)" stroke-width="1"/>
+<rect x="712" y="256" width="228" height="3" rx="1.5" fill="#f59e0b"/>
+<text x="728" y="282" font-family="DM Sans" font-size="9.5" fill="#475569" letter-spacing="1.2" font-weight="500">RATIO MAX / MIN</text>
+<text x="728" y="322" font-family="Syne" font-size="36" font-weight="800" fill="#f59e0b">12×</text>
+<text x="728" y="342" font-family="DM Sans" font-size="10" fill="#475569">écart entre Paris et Mayotte</text>
+
+<!-- ── SECTION 2 : PYRAMIDE DES DENSITÉS ── -->
+<line x1="40" y1="392" x2="940" y2="392" stroke="rgba(99,179,255,0.1)" stroke-width="1"/>
+<text x="40" y="418" font-family="Syne" font-size="10" font-weight="600" fill="#3b9eff" letter-spacing="2">02 · PYRAMIDE DES DENSITÉS — TOP 12 & BOTTOM 12</text>
+
+<!-- TOP bars (green) -->
+<text x="40" y="444" font-family="Syne" font-size="11" font-weight="700" fill="#00e5c3" letter-spacing=".5">🏆 Les mieux dotés (méd./100k hab.)</text>
+<!-- Bar data — top 12 depts -->
+<!-- Paris 942 -->
+<text x="40" y="466" font-family="DM Sans" font-size="10.5" fill="#475569">Paris</text>
+<rect x="170" y="455" width="536" height="14" rx="4" fill="rgba(0,229,195,0.15)"/>
+<rect x="170" y="455" width="536" height="14" rx="4" fill="#00e5c3" opacity=".8"/>
+<text x="714" y="467" font-family="Syne" font-size="11" font-weight="700" fill="#00e5c3">942</text>
+<!-- Hautes-Alpes 525 -->
+<text x="40" y="488" font-family="DM Sans" font-size="10.5" fill="#475569">Hautes-Alpes</text>
+<rect x="170" y="477" width="299" height="14" rx="4" fill="#00e5c3" opacity=".65"/>
+<text x="477" y="489" font-family="Syne" font-size="11" font-weight="700" fill="#00e5c3">525</text>
+<!-- Rhône 463 -->
+<text x="40" y="510" font-family="DM Sans" font-size="10.5" fill="#475569">Rhône</text>
+<rect x="170" y="499" width="263" height="14" rx="4" fill="#00e5c3" opacity=".55"/>
+<text x="441" y="511" font-family="Syne" font-size="11" font-weight="700" fill="#00e5c3">463</text>
+<!-- Alpes-Maritimes 467 -->
+<text x="40" y="532" font-family="DM Sans" font-size="10.5" fill="#475569">Alpes-Maritimes</text>
+<rect x="170" y="521" width="266" height="14" rx="4" fill="#00e5c3" opacity=".5"/>
+<text x="444" y="533" font-family="Syne" font-size="11" font-weight="700" fill="#00e5c3">467</text>
+<!-- Hérault 444 -->
+<text x="40" y="554" font-family="DM Sans" font-size="10.5" fill="#475569">Hérault</text>
+<rect x="170" y="543" width="252" height="14" rx="4" fill="#2171b5" opacity=".9"/>
+<text x="430" y="555" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">444</text>
+<!-- Gironde 441 -->
+<text x="40" y="576" font-family="DM Sans" font-size="10.5" fill="#475569">Gironde</text>
+<rect x="170" y="565" width="250" height="14" rx="4" fill="#2171b5" opacity=".85"/>
+<text x="428" y="577" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">441</text>
+<!-- B-du-Rhône 440 -->
+<text x="40" y="598" font-family="DM Sans" font-size="10.5" fill="#475569">Bouches-du-Rhône</text>
+<rect x="170" y="587" width="249" height="14" rx="4" fill="#2171b5" opacity=".8"/>
+<text x="427" y="599" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">440</text>
+<!-- Pyr-Atl 432 -->
+<text x="40" y="620" font-family="DM Sans" font-size="10.5" fill="#475569">Pyrénées-Atlantiques</text>
+<rect x="170" y="609" width="246" height="14" rx="4" fill="#2171b5" opacity=".75"/>
+<text x="424" y="621" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">432</text>
+<!-- Rhône ~Rhône already done, Hauts-de-Seine 407 -->
+<text x="40" y="642" font-family="DM Sans" font-size="10.5" fill="#475569">Hauts-de-Seine</text>
+<rect x="170" y="631" width="232" height="14" rx="4" fill="#2171b5" opacity=".7"/>
+<text x="410" y="643" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">407</text>
+<!-- Savoie 406 -->
+<text x="40" y="664" font-family="DM Sans" font-size="10.5" fill="#475569">Savoie</text>
+<rect x="170" y="653" width="231" height="14" rx="4" fill="#2171b5" opacity=".65"/>
+<text x="409" y="665" font-family="Syne" font-size="11" font-weight="700" fill="#3b9eff">406</text>
+
+<!-- SEPARATOR -->
+<line x1="40" y1="688" x2="940" y2="688" stroke="rgba(99,179,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+
+<!-- BOTTOM bars (red) -->
+<text x="40" y="712" font-family="Syne" font-size="11" font-weight="700" fill="#ff4d6d" letter-spacing=".5">⚠️ Les moins dotés — déserts médicaux</text>
+<!-- Mayotte 76 -->
+<text x="40" y="734" font-family="DM Sans" font-size="10.5" fill="#475569">Mayotte</text>
+<rect x="170" y="723" width="43" height="14" rx="4" fill="#ff4d6d" opacity=".9"/>
+<text x="220" y="735" font-family="Syne" font-size="11" font-weight="700" fill="#ff4d6d">76</text>
+<!-- Ain 178 -->
+<text x="40" y="756" font-family="DM Sans" font-size="10.5" fill="#475569">Ain</text>
+<rect x="170" y="745" width="101" height="14" rx="4" fill="#ff4d6d" opacity=".7"/>
+<text x="279" y="757" font-family="Syne" font-size="11" font-weight="700" fill="#ff4d6d">178</text>
+<!-- Eure 174 -->
+<text x="40" y="778" font-family="DM Sans" font-size="10.5" fill="#475569">Eure</text>
+<rect x="170" y="767" width="99" height="14" rx="4" fill="#f59e0b" opacity=".7"/>
+<text x="277" y="779" font-family="Syne" font-size="11" font-weight="700" fill="#f59e0b">174</text>
+<!-- Eure-et-Loir 195 -->
+<text x="40" y="800" font-family="DM Sans" font-size="10.5" fill="#475569">Eure-et-Loir</text>
+<rect x="170" y="789" width="110" height="14" rx="4" fill="#f59e0b" opacity=".65"/>
+<text x="288" y="801" font-family="Syne" font-size="11" font-weight="700" fill="#f59e0b">195</text>
+<!-- Cher 196 -->
+<text x="40" y="822" font-family="DM Sans" font-size="10.5" fill="#475569">Cher</text>
+<rect x="170" y="811" width="111" height="14" rx="4" fill="#f59e0b" opacity=".6"/>
+<text x="289" y="823" font-family="Syne" font-size="11" font-weight="700" fill="#f59e0b">196</text>
+<!-- Mayenne 196 -->
+<text x="40" y="844" font-family="DM Sans" font-size="10.5" fill="#475569">Mayenne</text>
+<rect x="170" y="833" width="111" height="14" rx="4" fill="#f59e0b" opacity=".55"/>
+<text x="289" y="845" font-family="Syne" font-size="11" font-weight="700" fill="#f59e0b">196</text>
+<!-- Cher / Seine-et-Marne 200 -->
+<text x="40" y="866" font-family="DM Sans" font-size="10.5" fill="#475569">Seine-et-Marne</text>
+<rect x="170" y="855" width="113" height="14" rx="4" fill="#f59e0b" opacity=".5"/>
+<text x="291" y="867" font-family="Syne" font-size="11" font-weight="700" fill="#f59e0b">200</text>
+<!-- Oise 212 -->
+<text x="40" y="888" font-family="DM Sans" font-size="10.5" fill="#475569">Oise</text>
+<rect x="170" y="877" width="120" height="14" rx="4" fill="#9ecae1" opacity=".6"/>
+<text x="298" y="889" font-family="Syne" font-size="11" font-weight="700" fill="#9ecae1">212</text>
+<!-- Orne 248 -->
+<text x="40" y="910" font-family="DM Sans" font-size="10.5" fill="#475569">Orne</text>
+<rect x="170" y="899" width="141" height="14" rx="4" fill="#9ecae1" opacity=".55"/>
+<text x="319" y="911" font-family="Syne" font-size="11" font-weight="700" fill="#9ecae1">248</text>
+
+<!-- ── SECTION 3 : DONUT / RÉPARTITION ── -->
+<line x1="40" y1="934" x2="940" y2="934" stroke="rgba(99,179,255,0.1)" stroke-width="1"/>
+<text x="40" y="960" font-family="Syne" font-size="10" font-weight="600" fill="#3b9eff" letter-spacing="2">03 · RÉPARTITION DES 101 DÉPARTEMENTS PAR SEUIL</text>
+
+<!-- Donut SVG drawn manually -->
+<!-- Total = 101 depts. Counts: <150: 2 (2%), 150-250: 25 (24.8%), 250-350: 38 (37.6%), 350-500: 29 (28.7%), >500: 7 (6.9%) -->
+<!-- Donut circle at (175, 1075) r=90 ir=54 -->
+<!-- Sector 1: <150 = 2/101 = 7.1° -->
+<path d="M175,985 A90,90,0,0,1,186.1,985.7 L182.6,1020.4 A54,54,0,0,0,175,1021 Z" fill="#ff4d6d" opacity=".85"/>
+<!-- Sector 2: 150-250 = 25/101 = 89.1° -->
+<path d="M186.1,985.7 A90,90,0,0,1,264.8,1008 L244.9,1033.2 A54,54,0,0,0,182.6,1020.4 Z" fill="#f59e0b" opacity=".85"/>
+<!-- Sector 3: 250-350 = 38/101 = 135.5° -->
+<path d="M264.8,1008 A90,90,0,1,1,138.7,987.2 L143.2,1021.3 A54,54,0,1,0,244.9,1033.2 Z" fill="#6baed6" opacity=".85"/>
+<!-- Sector 4: 350-500 = 29/101 = 103.4° -->
+<path d="M138.7,987.2 A90,90,0,0,1,175,985 L175,1021 A54,54,0,0,0,143.2,1021.3 Z" fill="#2171b5" opacity=".85"/>
+<!-- center circle (hole) -->
+<circle cx="175" cy="1075" r="54" fill="#ffffff"/>
+<text x="175" y="1068" font-family="Syne" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">101</text>
+<text x="175" y="1086" font-family="DM Sans" font-size="10" fill="#475569" text-anchor="middle">départements</text>
+
+<!-- Legend items -->
+<circle cx="320" cy="980" r="6" fill="#ff4d6d" opacity=".85"/>
+<text x="334" y="985" font-family="DM Sans" font-size="12" fill="#475569">&lt; 150 — Désert médical</text>
+<text x="700" y="985" font-family="Syne" font-size="13" font-weight="700" fill="#ff4d6d" text-anchor="end">2 dépts (2%)</text>
+
+<circle cx="320" cy="1010" r="6" fill="#f59e0b" opacity=".85"/>
+<text x="334" y="1015" font-family="DM Sans" font-size="12" fill="#475569">150–250 — Sous-densifié</text>
+<text x="700" y="1015" font-family="Syne" font-size="13" font-weight="700" fill="#f59e0b" text-anchor="end">25 dépts (25%)</text>
+
+<circle cx="320" cy="1040" r="6" fill="#6baed6" opacity=".85"/>
+<text x="334" y="1045" font-family="DM Sans" font-size="12" fill="#475569">250–350 — Intermédiaire</text>
+<text x="700" y="1045" font-family="Syne" font-size="13" font-weight="700" fill="#6baed6" text-anchor="end">38 dépts (38%)</text>
+
+<circle cx="320" cy="1070" r="6" fill="#2171b5" opacity=".85"/>
+<text x="334" y="1075" font-family="DM Sans" font-size="12" fill="#475569">350–500 — Bien doté</text>
+<text x="700" y="1075" font-family="Syne" font-size="13" font-weight="700" fill="#2171b5" text-anchor="end">29 dépts (29%)</text>
+
+<circle cx="320" cy="1100" r="6" fill="#00e5c3" opacity=".85"/>
+<text x="334" y="1105" font-family="DM Sans" font-size="12" fill="#475569">&gt; 500 — Très bien doté</text>
+<text x="700" y="1105" font-family="Syne" font-size="13" font-weight="700" fill="#00e5c3" text-anchor="end">7 dépts (7%)</text>
+
+<!-- ── SECTION 4 : PORTRAITS EXTRÊMES ── -->
+<line x1="40" y1="1140" x2="940" y2="1140" stroke="rgba(99,179,255,0.1)" stroke-width="1"/>
+<text x="40" y="1166" font-family="Syne" font-size="10" font-weight="600" fill="#3b9eff" letter-spacing="2">04 · PORTRAITS DE TERRITOIRES</text>
+
+<!-- Card Paris -->
+<rect x="40" y="1180" width="420" height="200" rx="14" fill="#f3f7ff" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
+<rect x="40" y="1180" width="420" height="3" rx="1.5" fill="url(#grd-teal)"/>
+<text x="64" y="1210" font-family="Syne" font-size="16" font-weight="800" fill="#0f172a">🏆 Paris (75)</text>
+<text x="64" y="1232" font-family="Syne" font-size="40" font-weight="800" fill="#00e5c3">942</text>
+<text x="64" y="1252" font-family="DM Sans" font-size="11" fill="#475569">médecins / 100 000 habitants</text>
+<line x1="64" y1="1266" x2="440" y2="1266" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+<text x="64" y="1286" font-family="DM Sans" font-size="10.5" fill="#475569">Généralistes</text><text x="440" y="1286" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">240 /100k</text>
+<text x="64" y="1306" font-family="DM Sans" font-size="10.5" fill="#475569">Spécialistes</text><text x="440" y="1306" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">702 /100k</text>
+<text x="64" y="1326" font-family="DM Sans" font-size="10.5" fill="#475569">Dentistes</text><text x="440" y="1326" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">163 /100k</text>
+<rect x="64" y="1348" width="136" height="20" rx="10" fill="rgba(0,229,195,.15)"/>
+<text x="132" y="1362" font-family="DM Sans" font-size="9.5" fill="#00e5c3" text-anchor="middle" font-weight="600">🟢 Très bien doté</text>
+
+<!-- Card Mayotte -->
+<rect x="480" y="1180" width="460" height="200" rx="14" fill="#f3f7ff" stroke="rgba(255,77,109,0.2)" stroke-width="1"/>
+<rect x="480" y="1180" width="460" height="3" rx="1.5" fill="url(#grd-red)"/>
+<text x="504" y="1210" font-family="Syne" font-size="16" font-weight="800" fill="#0f172a">⚠️ Mayotte (976)</text>
+<text x="504" y="1252" font-family="Syne" font-size="40" font-weight="800" fill="#ff4d6d">76</text>
+<text x="504" y="1268" font-family="DM Sans" font-size="11" fill="#475569">médecins / 100 000 habitants</text>
+<line x1="504" y1="1282" x2="920" y2="1282" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+<text x="504" y="1302" font-family="DM Sans" font-size="10.5" fill="#475569">Généralistes</text><text x="920" y="1302" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">39 /100k</text>
+<text x="504" y="1322" font-family="DM Sans" font-size="10.5" fill="#475569">Spécialistes</text><text x="920" y="1322" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">37 /100k</text>
+<text x="504" y="1342" font-family="DM Sans" font-size="10.5" fill="#475569">Dentistes</text><text x="920" y="1342" font-family="Syne" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">7 /100k</text>
+<rect x="504" y="1358" width="140" height="20" rx="10" fill="rgba(255,77,109,.15)"/>
+<text x="574" y="1372" font-family="DM Sans" font-size="9.5" fill="#ff4d6d" text-anchor="middle" font-weight="600">🔴 Désert médical sévère</text>
+
+<!-- ── FOOTER ── -->
+<rect x="0" y="1510" width="980" height="50" fill="#eaf1ff"/>
+<line x1="40" y1="1510" x2="940" y2="1510" stroke="rgba(99,179,255,.1)" stroke-width="1"/>
+<text x="40" y="1540" font-family="DM Sans" font-size="10" fill="#94a3b8">Source : DREES / SNDS · Réalisé avec HTML/CSS/SVG · Master 1 OTG — DataViz 2024</text>
+<text x="940" y="1540" font-family="Syne" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="600">deserts-medicaux.fr</text>
+
+</svg>
+        </div>
+    </div>
+</div>
+
+<!-- EXPLANATION CARD -->
+<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:32px;">
+    <div>
+        <div style="font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Format</div>
+        <div style="font-size:.83rem;color:var(--muted);line-height:1.65;">Infographie vectorielle SVG embarquée directement dans le HTML. Entièrement scalable, sans perte de qualité, compatible impression et écrans haute définition.</div>
+    </div>
+    <div>
+        <div style="font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">Contenu</div>
+        <div style="font-size:.83rem;color:var(--muted);line-height:1.65;">4 sections : chiffres clés nationaux, pyramide des densités (top & bottom), répartition par seuil, et portraits des territoires extrêmes (Paris vs Mayotte).</div>
+    </div>
+    <div>
+        <div style="font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Source</div>
+        <div style="font-size:.83rem;color:var(--muted);line-height:1.65;">Données DREES/SNDS 2024. Densité médicale = médecins généralistes + spécialistes pour 100 000 habitants, tous modes d'exercice confondus.</div>
+    </div>
+</div>
+
+</main>
+<footer class="site-footer">
+    <p><strong>Infographie Statique SVG</strong> · Déserts médicaux en France · DREES / SNDS</p>
+    <div class="footer-links">
+        <a href="accueil.html">Accueil</a><a href="carte.html">Carte</a>
+        <a href="dataviz.html">Dataviz</a><a href="methodo.html">Méthodo</a>
+    </div>
+</footer>
+<script>
+function downloadSVG(){
+    const svg=document.getElementById('main-svg');
+    const data=new XMLSerializer().serializeToString(svg);
+    const blob=new Blob([data],{type:'image/svg+xml'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='deserts-medicaux-infographie.svg';a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

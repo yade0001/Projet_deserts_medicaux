@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méthodologie — Déserts Médicaux en France</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+                :root {
+            --bg:      #eaf1ff;
+            --card:    #ffffff;
+            --panel:   #f3f7ff;
+            --border:  rgba(59,130,246,0.15);
+            --accent:  #2563eb;
+            --teal:    #0891b2;
+            --danger:  #dc2626;
+            --amber:   #d97706;
+            --txt:     #0f172a;
+            --muted:   #475569;
+            --dim:     #94a3b8;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+        body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+        .site-nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;}
+        .nav-brand{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:10px;}
+        .nav-brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+        .nav-links{display:flex;}
+        .nav-link{text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 18px;height:64px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+        .nav-link:hover{color:var(--accent);}.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+        .page-header{padding:60px 60px 40px;position:relative;z-index:1;border-bottom:1px solid var(--border);}
+        .page-breadcrumb{font-size:.72rem;color:var(--dim);margin-bottom:14px;letter-spacing:.06em;}
+        .page-breadcrumb a{color:var(--muted);text-decoration:none;}.page-breadcrumb a:hover{color:var(--accent);}
+        .page-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:8px;}
+        .page-sub{font-size:.9rem;color:var(--muted);font-weight:300;}
+        main{max-width:1000px;margin:0 auto;padding:48px 60px 80px;position:relative;z-index:1;}
+
+        /* METHODO CONTENT */
+        .section-block{margin-bottom:52px;}
+        .section-label{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+        .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+        .section-h2{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:16px;}
+        .prose{font-size:.9rem;color:var(--muted);line-height:1.85;}
+        .prose p+p{margin-top:14px;}
+        .prose strong{color:var(--txt);font-weight:500;}
+        .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(59,158,255,.3);transition:border-color .2s;}
+        .prose a:hover{border-bottom-color:var(--accent);}
+        .prose code{background:rgba(59,158,255,.1);border:1px solid rgba(59,158,255,.2);border-radius:5px;padding:2px 7px;font-size:.82rem;color:var(--accent);font-family:'DM Mono','Courier New',monospace;}
+
+        /* SOURCE CARDS */
+        .source-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+        .source-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:border-color .3s;}
+        .source-card:hover{border-color:rgba(59,158,255,.3);}
+        .source-card-label{font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+        .source-card-title{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:6px;}
+        .source-card-body{font-size:.78rem;color:var(--muted);line-height:1.6;}
+        .source-card-link{display:inline-block;margin-top:10px;font-size:.74rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(59,158,255,.3);}
+
+        /* TECH STACK */
+        .tech-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+        .tech-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;}
+        .tech-pill-icon{font-size:1.1rem;}
+        .tech-pill-name{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;}
+        .tech-pill-desc{font-size:.7rem;color:var(--muted);}
+
+        /* LIMITES TABLE */
+        .limits-table{width:100%;border-collapse:collapse;margin-top:16px;}
+        .limits-table th{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;}
+        .limits-table td{font-size:.82rem;color:var(--muted);padding:11px 14px;border-bottom:1px solid rgba(59,130,246,.07);line-height:1.5;vertical-align:top;}
+        .limits-table tr:hover td{background:rgba(255,255,255,.02);}
+        .badge-lim{font-size:.65rem;padding:2px 8px;border-radius:100px;font-weight:600;white-space:nowrap;}
+        .badge-lim.warn{background:rgba(245,158,11,.12);color:#f59e0b;}
+        .badge-lim.info{background:rgba(59,158,255,.12);color:#3b9eff;}
+
+        /* NAV NEXT -->
+        .nav-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
+        .nav-next a{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px;text-decoration:none;color:var(--txt);transition:border-color .3s,transform .2s;display:flex;align-items:center;gap:16px;}
+        .nav-next a:hover{border-color:rgba(59,158,255,.3);transform:translateY(-2px);}
+        .nav-next-icon{font-size:1.5rem;flex-shrink:0;}
+        .nav-next-label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+        .nav-next-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-top:2px;}
+
+        .site-footer{border-top:1px solid var(--border);padding:32px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;position:relative;z-index:1;}
+        .site-footer p{font-size:.74rem;color:var(--dim);line-height:1.5;}.site-footer strong{color:var(--muted);}
+        .footer-links{display:flex;gap:20px;}.footer-links a{font-size:.74rem;color:var(--dim);text-decoration:none;transition:color .2s;}.footer-links a:hover{color:var(--accent);}
+        @media(max-width:768px){main,.page-header{padding-left:24px;padding-right:24px;}.site-nav{padding:0 20px;}.nav-link{padding:0 9px;font-size:.68rem;}.source-grid{grid-template-columns:1fr;}.nav-next{grid-template-columns:1fr;}.site-footer{padding:32px 24px;}}
+    </style>
+</head>
+<body>
+<nav class="site-nav">
+    <a class="nav-brand" href="accueil.html"><span class="nav-brand-dot"></span>Déserts Médicaux · France</a>
+    <div class="nav-links">
+        <a class="nav-link" href="accueil.html">Accueil</a>
+        <a class="nav-link" href="carte.html">Géovisualisation</a>
+        <a class="nav-link" href="dataviz.html">Dataviz</a>
+        <a class="nav-link" href="infographie.html">Infographie</a>
+        <a class="nav-link active" href="methodo.html">Méthodologie</a>
+    </div>
+</nav>
+<div class="page-header">
+    <div class="page-breadcrumb"><a href="accueil.html">Accueil</a> / Méthodologie</div>
+    <div class="page-title">📋 Méthodologie & Sources</div>
+    <div class="page-sub">Données · Traitements · Limites · Références bibliographiques · Outils techniques</div>
+</div>
+<main>
+
+<!-- SECTION DONNÉES -->
+<div class="section-block">
+    <div class="section-label">01 · Sources de données</div>
+    <h2 class="section-h2">Données mobilisées</h2>
+    <div class="prose">
+        <p>Ce projet s'appuie sur des données <strong>ouvertes et officielles</strong> issues du système public de santé français. L'indicateur central est la <strong>densité médicale pour 100 000 habitants</strong>, agrégée à l'échelle départementale (NUTS-3).</p>
+        <p>Les effectifs de médecins sont extraits du <strong>Répertoire Partagé des Professionnels de Santé (RPPS)</strong>, via la DREES, et couvrent l'ensemble des praticiens actifs : libéraux, salariés, mixtes. Les populations de référence proviennent des <strong>estimations INSEE 2022</strong>.</p>
+    </div>
+    <div class="source-grid">
+        <div class="source-card">
+            <div class="source-card-label">Source principale</div>
+            <div class="source-card-title">DREES — Direction de la Recherche, des Études, de l'Évaluation et des Statistiques</div>
+            <div class="source-card-body">Données annuelles sur les effectifs de médecins par spécialité et par département. Accessible via data.drees.sante.gouv.fr.</div>
+            <a class="source-card-link" href="https://data.drees.sante.gouv.fr" target="_blank">→ data.drees.sante.gouv.fr</a>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Données populationnelles</div>
+            <div class="source-card-title">INSEE — Estimations de population 2022</div>
+            <div class="source-card-body">Populations légales par département servant de dénominateur au calcul des densités pour 100 000 habitants.</div>
+            <a class="source-card-link" href="https://www.insee.fr/fr/statistiques/1893198" target="_blank">→ insee.fr / estimations-pop</a>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Données géographiques</div>
+            <div class="source-card-title">GeoJSON des départements français (Grégoire David)</div>
+            <div class="source-card-body">Contours simplifiés des 101 départements français (métropole + DOM) utilisés pour la carte choroplèthe Leaflet.</div>
+            <a class="source-card-link" href="https://github.com/gregoiredavid/france-geojson" target="_blank">→ github.com/gregoiredavid/france-geojson</a>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Contexte réglementaire</div>
+            <div class="source-card-title">SNDS — Système National des Données de Santé</div>
+            <div class="source-card-body">Référentiel national pour l'analyse des données de santé. Cadre légal : Loi du 26 janvier 2016 de modernisation du système de santé.</div>
+            <a class="source-card-link" href="https://www.snds.gouv.fr" target="_blank">→ snds.gouv.fr</a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION METHODO -->
+<div class="section-block">
+    <div class="section-label">02 · Traitements méthodologiques</div>
+    <h2 class="section-h2">Calcul de l'indicateur</h2>
+    <div class="prose">
+        <p>La densité médicale est calculée selon la formule :</p>
+        <p><code>densité = (nombre de médecins / population) × 100 000</code></p>
+        <p>L'indicateur agrège <strong>médecins généralistes</strong> (médecine générale) et <strong>médecins spécialistes</strong> (toutes spécialités confondues), en exercice libéral ou salarié. Les <strong>chirurgiens-dentistes</strong> et <strong>pharmaciens</strong> sont renseignés à titre complémentaire mais n'entrent pas dans l'indicateur principal.</p>
+        <p>Les seuils de classification retenus sont les suivants, en cohérence avec la littérature de la géographie médicale française :</p>
+    </div>
+    <div style="margin-top:20px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+        <div style="background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:#ff4d6d;margin-bottom:4px">DÉSERT</div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#ff4d6d">&lt; 150</div>
+        </div>
+        <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:#f59e0b;margin-bottom:4px">SOUS-DENSIFIÉ</div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#f59e0b">150–250</div>
+        </div>
+        <div style="background:rgba(107,174,214,.1);border:1px solid rgba(107,174,214,.25);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:#6baed6;margin-bottom:4px">INTERMÉDIAIRE</div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#6baed6">250–350</div>
+        </div>
+        <div style="background:rgba(33,113,181,.15);border:1px solid rgba(33,113,181,.3);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:#2171b5;margin-bottom:4px">BIEN DOTÉ</div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#3b9eff">350–500</div>
+        </div>
+        <div style="background:rgba(0,229,195,.1);border:1px solid rgba(0,229,195,.25);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:#00e5c3;margin-bottom:4px">TRÈS BIEN DOTÉ</div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#00e5c3">&gt; 500</div>
+        </div>
+    </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="section-block">
+    <div class="section-label">03 · Outils & Technologies</div>
+    <h2 class="section-h2">Stack technique du projet</h2>
+    <div class="prose"><p>Ce site multi-pages est entièrement réalisé en <strong>HTML5, CSS3 et JavaScript vanille</strong>, sans framework côté client. Les bibliothèques tierces sont chargées via CDN.</p></div>
+    <div class="tech-row">
+        <div class="tech-pill"><span class="tech-pill-icon">🗺️</span><div><div class="tech-pill-name">Leaflet.js</div><div class="tech-pill-desc">Géovisualisation interactive</div></div></div>
+        <div class="tech-pill"><span class="tech-pill-icon">📄</span><div><div class="tech-pill-name">PapaParse</div><div class="tech-pill-desc">Parsing CSV inline</div></div></div>
+        <div class="tech-pill"><span class="tech-pill-icon">🌍</span><div><div class="tech-pill-name">GeoJSON</div><div class="tech-pill-desc">Contours départements</div></div></div>
+        <div class="tech-pill"><span class="tech-pill-icon">🎨</span><div><div class="tech-pill-name">SVG natif</div><div class="tech-pill-desc">Infographie vectorielle</div></div></div>
+        <div class="tech-pill"><span class="tech-pill-icon">🔤</span><div><div class="tech-pill-name">Google Fonts</div><div class="tech-pill-desc">Syne + DM Sans</div></div></div>
+        <div class="tech-pill"><span class="tech-pill-icon">🌐</span><div><div class="tech-pill-name">OpenStreetMap</div><div class="tech-pill-desc">Tuiles de fond de carte</div></div></div>
+    </div>
+    <div class="prose" style="margin-top:18px;">
+        <p>La structure du site comprend <strong>5 pages HTML reliées par des liens relatifs</strong> : <code>accueil.html</code> · <code>carte.html</code> · <code>dataviz.html</code> · <code>infographie.html</code> · <code>methodo.html</code>. Chaque page partage la même charte graphique via des variables CSS communes.</p>
+    </div>
+</div>
+
+<!-- LIMITES -->
+<div class="section-block">
+    <div class="section-label">04 · Limites de l'analyse</div>
+    <h2 class="section-h2">Points de vigilance méthodologiques</h2>
+    <table class="limits-table">
+        <thead><tr><th>Limite</th><th>Description</th><th>Niveau</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Agrégation départementale</strong></td>
+                <td>La maille départementale masque des inégalités infra-départementales importantes (ex. : un département bien doté peut cacher des zones rurales très sous-dotées).</td>
+                <td><span class="badge-lim warn">Majeur</span></td>
+            </tr>
+            <tr>
+                <td><strong>Accessibilité réelle non mesurée</strong></td>
+                <td>La densité brute ne tient pas compte des distances de déplacement, des temps d'accès, de la disponibilité réelle (délais d'attente), ni du vieillissement des praticiens.</td>
+                <td><span class="badge-lim warn">Majeur</span></td>
+            </tr>
+            <tr>
+                <td><strong>Hétérogénéité des spécialités</strong></td>
+                <td>L'indicateur agrège toutes les spécialités. Un département peut avoir beaucoup de spécialistes chirurgicaux mais peu de médecins généralistes, le premier recours restant problématique.</td>
+                <td><span class="badge-lim info">Modéré</span></td>
+            </tr>
+            <tr>
+                <td><strong>Millésime des données</strong></td>
+                <td>Les données DREES utilisées datent de 2022-2024. La situation évolue rapidement, notamment du fait des départs à la retraite et des nouvelles installations.</td>
+                <td><span class="badge-lim info">Modéré</span></td>
+            </tr>
+            <tr>
+                <td><strong>Non-prise en compte des flux</strong></td>
+                <td>Les patients se déplacent entre départements pour leurs soins (notamment vers les CHU). La densité locale ne capture pas ces flux inter-territoriaux.</td>
+                <td><span class="badge-lim info">Modéré</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- GLOSSAIRE -->
+<div class="section-block">
+    <div class="section-label">05 · Glossaire technique</div>
+    <h2 class="section-h2">Définition des termes clés</h2>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+        <div class="source-card">
+            <div class="source-card-label">Indicateur central</div>
+            <div class="source-card-title">Densité médicale</div>
+            <div class="source-card-body">Nombre de médecins (généralistes + spécialistes) pour <strong style="color:var(--txt)">100 000 habitants</strong> dans un territoire donné. Cet indicateur est calculé en divisant l'effectif de médecins actifs par la population de référence, le tout multiplié par 100 000. Il ne tient pas compte des distances, délais d'accès ou disponibilités réelles.</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Organisme</div>
+            <div class="source-card-title">SNDS — Système National des Données de Santé</div>
+            <div class="source-card-body">Base de données nationale regroupant les données de remboursement de l'Assurance Maladie (DCIR), les données hospitalières (PMSI), les causes de décès (CépiDC) et les données médico-sociales. Régi par la loi n°2016-41 du 26 janvier 2016. Son accès est encadré par le Health Data Hub.</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Organisme</div>
+            <div class="source-card-title">DREES — Direction de la Recherche, des Études, de l'Évaluation et des Statistiques</div>
+            <div class="source-card-body">Service statistique ministériel rattaché aux ministères sociaux. Produit et diffuse des données sur la santé, le social et le médico-social. Publie notamment l'enquête annuelle sur les effectifs de professionnels de santé utilisée dans ce projet.</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Statistique</div>
+            <div class="source-card-title">Médiane</div>
+            <div class="source-card-body">Valeur qui partage la distribution en deux parties égales : 50 % des départements ont une densité inférieure à la médiane, 50 % supérieure. Contrairement à la moyenne, la médiane est <strong style="color:var(--txt)">robuste aux valeurs extrêmes</strong> comme Paris (942). Elle est préférable à la moyenne pour décrire les situations "typiques".</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Statistique</div>
+            <div class="source-card-title">Écart-type (σ)</div>
+            <div class="source-card-body">Mesure de la <strong style="color:var(--txt)">dispersion des valeurs</strong> autour de la moyenne. Un écart-type élevé signifie que les départements sont très hétérogènes entre eux. Formule : σ = √(Σ(xi - x̄)² / n). Sur nos données, σ ≈ 136 pour une moyenne de 316, ce qui représente un coefficient de variation de 43 % — signe d'inégalités territoriales marquées.</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Seuil réglementaire</div>
+            <div class="source-card-title">Désert médical</div>
+            <div class="source-card-body">Il n'existe pas de définition légale unique. Dans ce projet, nous retenons le seuil de <strong style="color:var(--danger)">150 médecins pour 100 000 habitants</strong>, souvent utilisé dans la littérature académique (Chevillard & Lucas-Gabrielli, 2018). La DREES utilise parfois le concept de Zone Sous-Dense (ZSD) basé sur un indicateur d'accessibilité potentielle localisée (APL) plus fin.</div>
+        </div>
+        <div class="source-card">
+            <div class="source-card-label">Géographie</div>
+            <div class="source-card-title">Département (NUTS-3)</div>
+            <div class="source-card-body">Unité administrative française de niveau NUTS-3 dans la nomenclature européenne. La France compte <strong style="color:var(--txt)">101 départements</strong> : 96 en métropole (dont 2 en Corse : 2A et 2B) et 5 départements d'outre-mer (DOM : 971 Guadeloupe, 972 Martinique, 973 Guyane, 974 La Réunion, 976 Mayotte).</div>
+        </div>
+    </div>
+</div>
+
+<!-- BIBLIOGRAPHIE -->
+<div class="section-block">
+    <div class="section-label">06 · Références bibliographiques</div>
+    <h2 class="section-h2">Principales références</h2>
+    <div class="prose">
+        <p><strong>Berchet, C. & Jusot, F.</strong> (2012). « Inégalités de santé liées au revenu et au niveau d'éducation en France ». <em>Revue française des Affaires sociales</em>, 4, 23–46.</p>
+        <p><strong>DREES</strong> (2023). <em>Les médecins au 1er janvier 2023</em>. Document de travail — Série Sources et méthodes, n°90.</p>
+        <p><strong>Coldefy, M. & Lucas-Gabrielli, V.</strong> (2010). « Le territoire, un outil d'organisation des soins et des politiques de santé ». <em>Questions d'économie de la Santé</em>, IRDES, n°156.</p>
+        <p><strong>Rican, S., Vaillant, Z. & Salem, G.</strong> (2010). <em>La santé des villes et la santé des champs</em>. Presses de l'EHESP.</p>
+        <p><strong>Chevillard, G. & Lucas-Gabrielli, V.</strong> (2018). « Les déserts médicaux en France : émergence et construction d'un problème public ». <em>Sciences sociales et santé</em>, 36(4), 53–79.</p>
+    </div>
+</div>
+
+<!-- NAV NEXT -->
+<div class="nav-next">
+    <a href="carte.html">
+        <span class="nav-next-icon">🗺️</span>
+        <div><div class="nav-next-label">Explorer</div><div class="nav-next-title">Géovisualisation interactive →</div></div>
+    </a>
+    <a href="dataviz.html">
+        <span class="nav-next-icon">📊</span>
+        <div><div class="nav-next-label">Analyser</div><div class="nav-next-title">Dataviz & Comparateur →</div></div>
+    </a>
+</div>
+
+</main>
+<footer class="site-footer">
+    <p><strong>Méthodologie & Sources</strong> · Déserts médicaux en France · DREES / SNDS</p>
+    <div class="footer-links">
+        <a href="accueil.html">Accueil</a><a href="carte.html">Carte</a>
+        <a href="dataviz.html">Dataviz</a><a href="infographie.html">Infographie</a>
+    </div>
+</footer>
+</body>
+</html>
